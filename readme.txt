@@ -46,6 +46,9 @@ This plugin displays the information you enter. It is not legal advice: check wh
 * Prices changed directly in the database (bypassing WooCommerce) are not recorded.
 * Variable products show the notice for the selected variation, not for the price range.
 
+= Need help with your store? =
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-eu-compliance` directory, or install the plugin through the WordPress plugins screen directly.
