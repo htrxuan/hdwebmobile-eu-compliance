@@ -5,7 +5,7 @@ Tags: omnibus, gpsr, price history, product safety, eu
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -85,6 +85,10 @@ Deleting the plugin removes its settings, the price history table and the per-pr
 3. The settings screen.
 
 == Changelog ==
+
+= 1.0.1 =
+* Declares compatibility with the WooCommerce Cart and Checkout blocks.
+* The WooCommerce > HDWebmobile page is now a card grid with one card per plugin; each card opens its own view, and the page's styles and scripts load only on that page.
 
 = 1.0.0 =
 * Initial release: lowest prior price notice with automatic price history, product safety (GPSR) tab and legal guarantee notice.
