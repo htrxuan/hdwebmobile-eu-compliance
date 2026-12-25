@@ -50,6 +50,26 @@ final class HDEU_Core
         HDEU_Admin::get_instance();
         HDEU_Price_History::maybe_install();
         HDEU_Product::get_instance();
+        add_action('woocommerce_order_status_processing', array($this, 'record_first_success'), 10, 2);
+        add_action('woocommerce_order_status_completed', array($this, 'record_first_success'), 10, 2);
+    }
+
+    /**
+     * Remembers that a discounted product has sold while the lowest-price line was switched
+     * on; stays on this site.
+     */
+    public function record_first_success($order_id, $order)
+    {
+        if (!$order || get_option('hdeu_first_success') || empty(HDEU_Settings::get()['price_enabled'])) {
+            return;
+        }
+        foreach ($order->get_items() as $item) {
+            $product = is_callable(array($item, 'get_product')) ? $item->get_product() : null;
+            if ($product && $product->is_on_sale()) {
+                update_option('hdeu_first_success', time(), false);
+                return;
+            }
+        }
     }
 
     public function render_missing_woocommerce_notice()

@@ -31,6 +31,7 @@ class HDEU_Admin
     {
         require_once HDEU_PLUGIN_DIR . 'includes/class-hdeu-hub.php';
         add_filter('hdwebmobile_hub_tabs', array($this, 'register_hub_tabs'));
+        add_action('admin_post_hdeu_dismiss_review', array($this, 'dismiss_review_request'));
         add_action('admin_post_hdeu_save_settings', array($this, 'handle_save'));
     }
 
@@ -72,12 +73,56 @@ class HDEU_Admin
         printf('<textarea name="%1$s" class="large-text" rows="%3$d">%2$s</textarea>', esc_attr($name), esc_textarea($value), (int) $rows);
     }
 
+    /**
+     * Shown only inside this plugin's own panel, only after it has done its job at least once,
+     * and never again once dismissed.
+     */
+    private function render_review_request()
+    {
+        if (!get_option('hdeu_first_success') || get_option('hdeu_review_dismissed') || !current_user_can('manage_woocommerce')) {
+            return;
+        }
+        $dismiss = wp_nonce_url(admin_url('admin-post.php?action=hdeu_dismiss_review'), 'hdeu_dismiss_review');
+        ?>
+        <div class="notice notice-info inline">
+            <p><?php esc_html_e('You have sold a discounted product with its lowest 30-day price shown. If EU Compliance is useful to you, an honest review on WordPress.org helps other shop owners decide.', 'hdwebmobile-eu-compliance'); ?></p>
+            <p>
+                <a class="button button-primary" href="https://wordpress.org/support/plugin/hdwebmobile-eu-compliance/reviews/#new-post" target="_blank" rel="noopener"><?php esc_html_e('Write a review', 'hdwebmobile-eu-compliance'); ?></a>
+                <a class="button" href="<?php echo esc_url($dismiss); ?>"><?php esc_html_e("Don't show this again", 'hdwebmobile-eu-compliance'); ?></a>
+            </p>
+        </div>
+        <?php
+    }
+
+    private function render_setup_help()
+    {
+        ?>
+        <p class="description">
+            <?php esc_html_e('Need help setting this up?', 'hdwebmobile-eu-compliance'); ?>
+            <a href="https://hdwebmobile.com/pricing/" target="_blank" rel="noopener"><?php esc_html_e('Paid setup service from the plugin author', 'hdwebmobile-eu-compliance'); ?></a>
+        </p>
+        <?php
+    }
+
+    public function dismiss_review_request()
+    {
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(esc_html__('You are not allowed to do that.', 'hdwebmobile-eu-compliance'), 403);
+        }
+        check_admin_referer('hdeu_dismiss_review');
+        update_option('hdeu_review_dismissed', 1, false);
+        wp_safe_redirect(admin_url('admin.php?page=hdwebmobile&view=eu-compliance'));
+        exit;
+    }
+
     public function render_page()
     {
         if (!current_user_can('manage_woocommerce')) {
             wp_die(esc_html__('You do not have permission to do this.', 'hdwebmobile-eu-compliance'));
         }
         $s = HDEU_Settings::get();
+        $this->render_review_request();
+        $this->render_setup_help();
         ?>
         <p><?php esc_html_e('Helps EU stores show three things shoppers are entitled to see: the lowest price before a discount, who makes and is responsible for a product, and the legal guarantee. This plugin displays the information you enter; it is not legal advice, so check the rules for your country.', 'hdwebmobile-eu-compliance'); ?></p>
 

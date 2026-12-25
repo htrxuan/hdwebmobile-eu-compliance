@@ -5,7 +5,7 @@ Tags: omnibus, gpsr, price history, product safety, eu
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -89,6 +89,9 @@ Deleting the plugin removes its settings, the price history table and the per-pr
 3. The settings screen.
 
 == Changelog ==
+
+= 1.0.5 =
+* The plugin's settings screen now links to a paid setup service, and can ask once for a WordPress.org review after the plugin has been used successfully. The request can be dismissed for good.
 
 = 1.0.4 =
 * Clearer plugin name and short description. No functional changes.
