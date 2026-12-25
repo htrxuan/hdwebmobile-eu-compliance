@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Plugin Name: HDWebmobile EU Compliance
+ * Plugin Name: EU Omnibus Lowest Price & GPSR for WooCommerce – HDWebmobile
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-eu-compliance/
  * Description: Show the lowest 30-day price on discounted products, product safety (GPSR) details and a legal guarantee notice for EU shoppers.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDEU_VERSION', '1.0.3');
+define('HDEU_VERSION', '1.0.4');
 define('HDEU_PLUGIN_FILE', __FILE__);
 define('HDEU_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDEU_PLUGIN_URL', plugin_dir_url(__FILE__));

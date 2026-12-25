@@ -1,16 +1,16 @@
-=== HDWebmobile EU Compliance ===
+=== EU Omnibus Lowest Price & GPSR for WooCommerce – HDWebmobile ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
 Tags: omnibus, gpsr, price history, product safety, eu
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show the lowest 30-day price on discounted products, product safety (GPSR) details and a legal guarantee notice for shoppers in the European Union.
+Show the lowest 30-day price on sale items, product safety (GPSR) details and a legal guarantee notice on your WooCommerce product pages.
 
 == Description ==
 
@@ -89,6 +89,9 @@ Deleting the plugin removes its settings, the price history table and the per-pr
 3. The settings screen.
 
 == Changelog ==
+
+= 1.0.4 =
+* Clearer plugin name and short description. No functional changes.
 
 = 1.0.3 =
 * New: an optional "Look up on WordPress.org" button on the WooCommerce > HDWebmobile page. When an administrator turns it on, newly released HDWebmobile plugins can be installed from that page. It is off by default; see External services in this readme.
