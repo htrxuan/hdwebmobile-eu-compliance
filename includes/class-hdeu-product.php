@@ -80,6 +80,44 @@ final class HDEU_Product
         if (null === $lowest) {
             return '';
         }
+        return self::notice_markup($product, $lowest);
+    }
+
+    /**
+     * WooCommerce strikes through a variable product's price only when every variation has the
+     * same price and regular price. That is already an announced reduction, so it needs the
+     * prior price too: the lowest any of the variations had.
+     */
+    public static function variable_price_notice($product)
+    {
+        $s = HDEU_Settings::get();
+        if (!$s['price_enabled'] || !$product instanceof \WC_Product_Variable || !$product->is_on_sale()) {
+            return '';
+        }
+        $prices = $product->get_variation_prices(true);
+        if (empty($prices['price']) || min($prices['price']) !== max($prices['price'])
+            || min($prices['regular_price']) !== max($prices['regular_price'])) {
+            return '';
+        }
+        $lowest = null;
+        $sample = null;
+        foreach (array_keys($prices['price']) as $id) {
+            $variation = wc_get_product($id);
+            $price     = $variation ? HDEU_Price_History::lowest_prior_price($variation, $s['price_days']) : null;
+            if (null !== $price && (null === $lowest || $price < $lowest)) {
+                $lowest = $price;
+                $sample = $variation;
+            }
+        }
+        if (null === $lowest) {
+            return '';
+        }
+        return self::notice_markup($sample, $lowest);
+    }
+
+    private static function notice_markup($product, $lowest)
+    {
+        $s     = HDEU_Settings::get();
         $price = wp_strip_all_tags(wc_price(wc_get_price_to_display($product, array('price' => $lowest))));
         $text  = strtr($s['price_label'], array('{price}' => $price, '{days}' => (string) $s['price_days']));
         return '<span class="hdeu-lowest-price" style="display:block;font-size:0.85em;opacity:0.8;">' . esc_html($text) . '</span>';
@@ -98,12 +136,19 @@ final class HDEU_Product
         if (!$on_own_page && !$s['price_in_lists']) {
             return $html;
         }
+        if ($product instanceof \WC_Product_Variable) {
+            return $html . self::variable_price_notice($product);
+        }
         return $html . self::lowest_price_notice($product);
     }
 
     public function variation_lowest_price($data, $product, $variation)
     {
         $notice = self::lowest_price_notice($variation);
+        // With one shared price the parent already shows the line: do not repeat it.
+        if ($notice && '' === ($data['price_html'] ?? '') && self::variable_price_notice($product) === $notice) {
+            return $data;
+        }
         if ($notice && isset($data['price_html'])) {
             $data['price_html'] .= $notice;
         }

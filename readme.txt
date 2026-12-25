@@ -5,7 +5,7 @@ Tags: omnibus, gpsr, price history, product safety, eu
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -90,6 +90,9 @@ Deleting the plugin removes its settings, the price history table and the per-pr
 
 == Changelog ==
 
+= 1.0.6 =
+* Fixed: a variable product whose variations share one price now shows the lowest prior price before a variation is chosen.
+
 = 1.0.5 =
 * The plugin's settings screen now links to a paid setup service, and can ask once for a WordPress.org review after the plugin has been used successfully. The request can be dismissed for good.
 
@@ -108,3 +111,8 @@ Deleting the plugin removes its settings, the price history table and the per-pr
 
 = 1.0.0 =
 * Initial release: lowest prior price notice with automatic price history, product safety (GPSR) tab and legal guarantee notice.
+
+== Upgrade Notice ==
+
+= 1.0.6 =
+Fixed: a variable product whose variations share one price now shows the lowest prior price before a variation is chosen.
